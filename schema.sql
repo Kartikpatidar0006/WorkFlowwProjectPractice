@@ -25,3 +25,8 @@ create policy "Users manage tasks of own projects"
 on tasks for all
 using (exists (select 1 from projects p where p.id = tasks.project_id and p.owner_id = auth.uid()))
 with check (exists (select 1 from projects p where p.id = tasks.project_id and p.owner_id = auth.uid()));
+
+
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.projects to authenticated;
+grant select, insert, update, delete on public.tasks to authenticated;
